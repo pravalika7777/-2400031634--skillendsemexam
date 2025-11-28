@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Live Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #search { padding: 8px; width: 250px; margin-bottom: 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    tr.hide { display: none; }
+  </style>
+</head>
+<body>
+  <h3>Student List</h3>
+  <input id="search" type="text" placeholder="Search by name or roll no" />
+
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Class</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>101</td><td>Arjun Reddy</td><td>CSE-A</td></tr>
+      <tr><td>102</td><td>Bhavani</td><td>CSE-A</td></tr>
+      <tr><td>103</td><td>Chandrika</td><td>CSE-B</td></tr>
+      <tr><td>104</td><td>Deepak</td><td>CSE-B</td></tr>
+      <tr><td>105</td><td>Mike</td><td>CSE-C</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    const search = document.getElementById('search');
+    const rows = document.querySelectorAll('#studentTable tbody tr');
+
+    search.addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.classList.toggle('hide', !text.includes(q));
+      });
+    });
+  </script>
+</body>
+</html>
